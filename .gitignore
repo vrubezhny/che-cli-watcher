@@ -1,0 +1,35 @@
+# Binaries
+che-cli-watcher
+*.exe
+*.out
+*.test
+
+# Build artifacts
+*.o
+*.a
+
+# Dependency vendoring (if using `go mod vendor`)
+/vendor/
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test coverage reports
+coverage.out
+coverage/
+
+# Go workspace files (Go 1.18+)
+go.work
+go.work.sum

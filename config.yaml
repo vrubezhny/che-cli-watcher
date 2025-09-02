@@ -1,0 +1,10 @@
+watchedCommands:
+  - ra-aid
+  - oc
+  - odo
+  - helm
+  - func
+checkPeriodSeconds: 60
+activityReportPeriodSeconds: 60
+retryPeriodSeconds: 5
+retryCount: 5

@@ -1,0 +1,30 @@
+# Ignore Git stuff
+.git
+.gitignore
+
+# Go build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.o
+*.a
+
+# Local binaries
+che-cli-watcher
+
+# Editor/project files
+.vscode
+.idea
+*.swp
+*.bak
+*.tmp
+
+# Logs
+*.log
+
+# Dependency cache (optional — only if not needed inside container)
+vendor/

@@ -1,0 +1,60 @@
+schemaVersion: 2.2.0
+metadata:
+  name: che-cli-watcher
+  version: 1.0.0
+  displayName: CLI Watcher
+  description: Prevents Che DevSpaces idling during long-running CLI operations
+
+components:
+  - name: go
+    container:
+      image: golang:1.20
+      memoryLimit: 512Mi
+      cpuLimit: 500m
+      mountSources: true
+      command: ['tail']
+      args: ['-f', '/dev/null']
+      env:
+        - name: GO111MODULE
+          value: "on"
+
+commands:
+  - id: install-deps
+    exec:
+      label: "Install Go dependencies"
+      component: go
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: "go mod tidy"
+      group:
+        kind: build
+        isDefault: true
+
+  - id: build
+    exec:
+      label: "Build che-cli-watcher"
+      component: go
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: "go build -o che-cli-watcher ."
+      group:
+        kind: build
+        isDefault: true
+
+  - id: run
+    exec:
+      label: "Run che-cli-watcher"
+      component: go
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: "./che-cli-watcher"
+      group:
+        kind: run
+        isDefault: true
+
+  - id: test
+    exec:
+      label: "Run tests"
+      component: go
+      workingDir: ${PROJECT_SOURCE}
+      commandLine: "go test ./..."
+      group:
+        kind: test
+        isDefault: true
